@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC-erda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <h1 class="logo">PC-erda</h1>
+
+  <nav class="nav">
+    <a href="#products">Componentes</a>
+    <a href="#builder">Configurar PC</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <div class="cart-btn" onclick="toggleCart()">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Arma la PC perfecta para ti</h2>
+    <p>Componentes compatibles, PCs armadas y configuraciones personalizadas</p>
+
+    <div class="hero-action">
+      <a href="#builder" class="btn-primary">Configurar PC</a>
+    </div>
+  </div>
+</section>
+
+<!-- FILTROS -->
+<section class="filters">
+  <button onclick="filterProducts('all')">Todos</button>
+  <button onclick="filterProducts('pc')">PCs</button>
+  <button onclick="filterProducts('component')">Componentes</button>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="products" id="products">
+  <h3>Productos destacados</h3>
+  <div class="product-grid" id="product-grid"></div>
+</section>
+
+<!-- CONFIGURADOR -->
+<section class="builder" id="builder">
+  <h3>Configura tu PC paso a paso</h3>
+
+  <div class="builder-step">
+    <label>1️⃣ Procesador</label>
+    <select id="cpu">
+      <option value="">Selecciona CPU</option>
+      <option>Ryzen 5</option>
+      <option>Ryzen 7</option>
+      <option>Intel i5</option>
+      <option>Intel i7</option>
+    </select>
+  </div>
+
+  <div class="builder-step">
+    <label>2️⃣ Memoria RAM</label>
+    <select id="ram">
+      <option value="">Selecciona RAM</option>
+      <option>16GB</option>
+      <option>32GB</option>
+    </select>
+  </div>
+
+  <div class="builder-step">
+    <label>3️⃣ Almacenamiento</label>
+    <select id="storage">
+      <option value="">Selecciona almacenamiento</option>
+      <option>1TB NVMe</option>
+      <option>2TB NVMe</option>
+    </select>
+  </div>
+
+  <button class="btn-primary" onclick="addCustomPC()">
+    Añadir PC configurada al carrito
+  </button>
+</section>
+
+<!-- CARRITO -->
+<div class="cart-modal" id="cart-modal">
+  <div class="cart-content">
+    <h3>Carrito</h3>
+    <ul id="cart-items"></ul>
+
+    <button class="btn-primary" onclick="clearCart()">Vaciar carrito</button>
+    <button class="close-btn" onclick="toggleCart()">Cerrar</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2026 PC-erda</p>
+  <p>E-commerce de computadoras</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
